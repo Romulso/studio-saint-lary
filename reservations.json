@@ -25,7 +25,7 @@
       {
         "debut": "2026-12-19",
         "fin": "2026-12-26",
-        "prix": 590,
+        "prix": 540,
         "libelle": "Noël",
         "samedi": true,
         "sans_remise": true
@@ -47,7 +47,7 @@
       {
         "debut": "2027-02-06",
         "fin": "2027-02-13",
-        "prix": 800,
+        "prix": 590,
         "libelle": "Vacances de février, zone C",
         "samedi": true,
         "sans_remise": true
@@ -55,7 +55,7 @@
       {
         "debut": "2027-02-13",
         "fin": "2027-02-20",
-        "prix": 870,
+        "prix": 710,
         "libelle": "Vacances de février, Toulouse et Bordeaux",
         "samedi": true,
         "sans_remise": true
@@ -63,7 +63,7 @@
       {
         "debut": "2027-02-20",
         "fin": "2027-02-27",
-        "prix": 800,
+        "prix": 690,
         "libelle": "Vacances de février, zones A et B",
         "samedi": true,
         "sans_remise": true
@@ -71,7 +71,7 @@
       {
         "debut": "2027-02-27",
         "fin": "2027-03-08",
-        "prix": 760,
+        "prix": 650,
         "libelle": "Vacances de février, zone B",
         "samedi": true,
         "sans_remise": true
