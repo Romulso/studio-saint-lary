@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le Balcon d'Aure — petite plaque de porte à imprimer</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #52606d; padding: 24px 0; font-family: "Jost", Helvetica, Arial, sans-serif; }
+
+.feuille {
+  position: relative;
+  width: 210mm; height: 297mm; margin: 0 auto; background: #fff;
+  box-shadow: 0 8px 30px rgba(0,0,0,.35);
+}
+
+/* Huit plaques de 100 x 70 mm : deux colonnes, quatre rangees.
+   Marges de 5 mm sur les cotes et de 8,5 mm en haut et en bas. */
+.grille {
+  position: absolute; top: 8.5mm; left: 5mm;
+  width: 200mm; height: 280mm;
+  display: grid;
+  grid-template-columns: 100mm 100mm;
+  grid-template-rows: repeat(4, 70mm);
+}
+.grille img { width: 100mm; height: 70mm; display: block; }
+
+/* Reperes de coupe, dans les marges : un trait sur la plaque elle-meme
+   serait invisible sur son fond sombre. */
+.repere { position: absolute; background: #9aa5b1; }
+.repere.v { width: .2mm; height: 4mm; }
+.repere.h { width: 4mm; height: .2mm; }
+
+.aide {
+  max-width: 210mm; margin: 0 auto 20px; background: #fff; border-radius: 6px;
+  padding: 16px 20px; font-size: 13px; line-height: 1.6; color: #0d2233;
+}
+.aide > b:first-child { display: block; margin-bottom: 6px; font-size: 14px; }
+.aide code { background: #eef2f6; padding: 1px 5px; border-radius: 3px; font-size: 12px; }
+.aide ul { margin: 8px 0 0 18px; }
+.aide li { margin-bottom: 5px; }
+
+@media print {
+  @page { size: A4 portrait; margin: 0; }
+  body { background: #fff; padding: 0; }
+  .aide { display: none !important; }
+  .feuille { margin: 0; box-shadow: none; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+</style>
+</head>
+<body>
+
+<div class="aide">
+  <b>Petite plaque de porte, 100 × 70 mm — huit exemplaires par feuille</b>
+  <code>Cmd</code> + <code>P</code> → format <b>A4</b>, marges <b>Aucune</b>, échelle <b>100 %</b>,
+  et coche <b>« Imprimer les arrière-plans »</b>, sinon le fond sombre sortira blanc.
+  <ul>
+    <li><b>Vérifie la taille sur la feuille sortie</b> : la plaque doit mesurer très exactement
+      10 cm de large. Si elle est plus petite, l'imprimante a réduit pour tenir dans ses marges ;
+      ce n'est pas grave, mais refais un essai en « échelle 100 % ».</li>
+    <li><b>Les deux colonnes touchent les bords à 5 mm près.</b> Si ton imprimante rogne le filet
+      doré des plaques de droite et de gauche, imprime plutôt
+      <code>images/etiquette-porte.png</code> seul, centré sur la page.</li>
+    <li><b>Plastifiée</b> (une pochette A6 à chaud suffit, on recoupe autour), elle tient des
+      années et se nettoie. Sinon un cadre photo 10 × 15 se retire sans laisser de trace.</li>
+    <li><b>Le QR code mène à l'accueil du site</b>, pas au livret d'accueil : il s'adresse aux
+      gens qui passent dans le couloir, pas aux locataires. Un voisin qui le flashe devient un
+      client, ou en parle autour de lui.</li>
+    <li><b>Avant de la poser</b>, vérifie le règlement de copropriété : beaucoup de résidences
+      encadrent l'affichage sur les portes palières. Une plaque discrète passe presque toujours,
+      une affiche A5 beaucoup moins.</li>
+  </ul>
+</div>
+
+<div class="feuille">
+  <div class="grille">
+    <img src="images/etiquette-porte.png" alt="Plaque de porte du Balcon d'Aure">
+    <img src="images/etiquette-porte.png" alt="">
+    <img src="images/etiquette-porte.png" alt="">
+    <img src="images/etiquette-porte.png" alt="">
+    <img src="images/etiquette-porte.png" alt="">
+    <img src="images/etiquette-porte.png" alt="">
+    <img src="images/etiquette-porte.png" alt="">
+    <img src="images/etiquette-porte.png" alt="">
+  </div>
+
+  <!-- Reperes verticaux, au-dessus et en dessous de la grille -->
+  <span class="repere v" style="left:5mm;   top:3.5mm"></span>
+  <span class="repere v" style="left:105mm; top:3.5mm"></span>
+  <span class="repere v" style="left:205mm; top:3.5mm"></span>
+  <span class="repere v" style="left:5mm;   top:289mm"></span>
+  <span class="repere v" style="left:105mm; top:289mm"></span>
+  <span class="repere v" style="left:205mm; top:289mm"></span>
+
+  <!-- Reperes horizontaux, a gauche et a droite -->
+  <span class="repere h" style="top:8.5mm;   left:0.5mm"></span>
+  <span class="repere h" style="top:78.5mm;  left:0.5mm"></span>
+  <span class="repere h" style="top:148.5mm; left:0.5mm"></span>
+  <span class="repere h" style="top:218.5mm; left:0.5mm"></span>
+  <span class="repere h" style="top:288.5mm; left:0.5mm"></span>
+  <span class="repere h" style="top:8.5mm;   left:205.5mm"></span>
+  <span class="repere h" style="top:78.5mm;  left:205.5mm"></span>
+  <span class="repere h" style="top:148.5mm; left:205.5mm"></span>
+  <span class="repere h" style="top:218.5mm; left:205.5mm"></span>
+  <span class="repere h" style="top:288.5mm; left:205.5mm"></span>
+</div>
+
+</body>
+</html>
