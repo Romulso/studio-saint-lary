@@ -11,9 +11,23 @@
 #   ICAL_BOOKING  et  ICAL_OFFICE   (facultatifs, quand ils existeront)
 name: Importer les reservations
 
+# GitHub ne garantit PAS les horaires : il lance les taches planifiees
+# « au mieux » et en abandonne silencieusement une bonne part quand ses
+# files sont chargees. Mesure faite le 2 decembre 2026 sur les dix-huit
+# jours precedents : 2 a 4 passages par jour pour 8 demandes, et un seul
+# le 1er decembre — d'ou dix-sept heures pendant lesquelles une
+# reservation Airbnb n'est pas remontee sur le site.
+#
+# On ne peut pas rendre le cron fiable ; on peut lui donner plus
+# d'occasions. Une demande par heure, au meme taux d'abandon, ramene le
+# trou habituel de dix-sept heures a trois ou quatre. C'est gratuit : les
+# depots publics ont des minutes d'execution illimitees.
+#
+# En cas d'urgence, forcer la synchronisation sans attendre :
+#   gh workflow run import-reservations.yml
 on:
   schedule:
-    - cron: "17 */3 * * *"   # toutes les 3 heures, a la 17e minute
+    - cron: "23 * * * *"   # toutes les heures, a la 23e minute
   workflow_dispatch:
 
 permissions:
