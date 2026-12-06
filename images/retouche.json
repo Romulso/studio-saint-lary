@@ -197,6 +197,21 @@
     ],
     "noir": 1
   },
+  "residence-cheminee.jpg": {
+    "blanc": 245,
+    "cadre": "interieur",
+    "gains": [
+      0.943,
+      1.0,
+      1.07
+    ],
+    "gamma": 1.293,
+    "luminance": [
+      120.3,
+      135.1
+    ],
+    "noir": 12
+  },
   "residence-entree.jpeg": {
     "blanc": 254,
     "cadre": "plein air",
@@ -333,19 +348,19 @@
     "noir": 12
   },
   "sejour-ensemble-2026.jpg": {
-    "blanc": 251,
+    "blanc": 249,
     "cadre": "interieur",
     "gains": [
-      0.968,
-      0.99,
-      1.049
+      0.93,
+      0.999,
+      1.07
     ],
     "gamma": 1.3,
     "luminance": [
-      115.7,
-      129.8
+      108.1,
+      125.9
     ],
-    "noir": 6
+    "noir": 1
   },
   "sejour-ensemble.jpg": {
     "blanc": 251,
@@ -408,19 +423,19 @@
     "noir": 0
   },
   "sejour-tv-2026.jpg": {
-    "blanc": 250,
+    "blanc": 253,
     "cadre": "interieur",
     "gains": [
-      0.972,
-      1.004,
-      1.028
+      0.982,
+      0.999,
+      1.02
     ],
     "gamma": 1.0,
     "luminance": [
-      144.8,
-      147.9
+      140.5,
+      142.5
     ],
-    "noir": 1
+    "noir": 0
   },
   "sejour-tv.jpeg": {
     "blanc": 253,
@@ -528,18 +543,18 @@
     "noir": 12
   },
   "vue-montagne.jpeg": {
-    "blanc": 254,
+    "blanc": 253,
     "cadre": "plein air",
     "gains": [
-      1.019,
-      1.0,
-      0.985
+      1.043,
+      0.999,
+      0.973
     ],
     "gamma": 1.22,
     "luminance": [
-      104.6,
-      117.6
+      113.7,
+      121.7
     ],
-    "noir": 1
+    "noir": 12
   }
 }

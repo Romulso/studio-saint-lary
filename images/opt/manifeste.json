@@ -64,6 +64,15 @@
       500
     ]
   },
+  "etiquette-porte": {
+    "hauteur": 827,
+    "largeur": 1181,
+    "variantes": [
+      1181,
+      800,
+      500
+    ]
+  },
   "lac-neige": {
     "hauteur": 768,
     "largeur": 576,
@@ -119,6 +128,15 @@
     "variantes": [
       1800,
       1600,
+      1200,
+      800,
+      500
+    ]
+  },
+  "residence-cheminee": {
+    "hauteur": 900,
+    "largeur": 1200,
+    "variantes": [
       1200,
       800,
       500
@@ -224,7 +242,7 @@
     ]
   },
   "sejour-ensemble-2026": {
-    "hauteur": 1090,
+    "hauteur": 1200,
     "largeur": 1600,
     "variantes": [
       1600,
@@ -272,10 +290,10 @@
     ]
   },
   "sejour-tv-2026": {
-    "hauteur": 2000,
-    "largeur": 1500,
+    "hauteur": 1200,
+    "largeur": 1600,
     "variantes": [
-      1500,
+      1600,
       1200,
       800,
       500
@@ -357,10 +375,9 @@
     ]
   },
   "vue-montagne": {
-    "hauteur": 1650,
-    "largeur": 2200,
+    "hauteur": 1200,
+    "largeur": 1600,
     "variantes": [
-      2200,
       1600,
       1200,
       800,
