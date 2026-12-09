@@ -136,13 +136,6 @@
       "statut": "option"
     },
     {
-      "arrivee": "2026-12-05",
-      "depart": "2026-12-07",
-      "statut": "reserve",
-      "source": "airbnb",
-      "note": "Reserved"
-    },
-    {
       "arrivee": "2026-12-11",
       "depart": "2026-12-13",
       "statut": "reserve",
