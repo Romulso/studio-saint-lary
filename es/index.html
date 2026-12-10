@@ -32,7 +32,7 @@
 <link rel="icon" href="/favicon-96.png" sizes="96x96" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/style.css?v=1c74bcab">
+<link rel="stylesheet" href="/style.css?v=af221d40">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -222,6 +222,32 @@
   </div>
 </header>
 
+<!-- Bandeau de derniere minute sur la semaine de Noel. Masque par defaut :
+     le script du gabarit ne le revele que jusqu'au 18 decembre 2026 inclus,
+     et l'efface si une nuit de la semaine est deja prise. Passe cette date
+     il disparait tout seul, sans remise en ligne du site. -->
+<aside class="promo" id="promo-noel" data-jusqu-au="2026-12-18" data-debut="2026-12-19" data-fin="2026-12-26" hidden>
+  <div class="enveloppe promo-corps">
+    <div class="promo-texte">
+
+      <p class="promo-etiquette" data-es>Última hora</p>
+
+      <p class="promo-titre" data-es>Navidad en el pueblo, del 19 al 26 de diciembre</p>
+
+      <p class="promo-detail" data-es>Esa semana sigue libre, a doscientos metros de los remontes. Alquiler directo, sin comisión: limpieza 50 € opcional, tasa turística 26,60 € para dos adultos.</p>
+    </div>
+    <div class="promo-chiffre">
+      <p class="promo-prix">450 <span>€</span></p>
+
+      <p class="promo-avant" data-es><s>en vez de 650 €</s> la semana</p>
+    </div>
+    <div class="promo-action">
+
+      <a class="pastille pastille-claire" href="/es/tarifs-disponibilites/#disponibilites" data-es>Ver el calendario</a>
+    </div>
+  </div>
+</aside>
+
 <div class="ruban" aria-hidden="true">
 
 </div>
@@ -358,6 +384,6 @@
   </div>
 </footer>
 
-<script src="/script.js?v=367f9b98" defer></script>
+<script src="/script.js?v=24e73725" defer></script>
 </body>
 </html>

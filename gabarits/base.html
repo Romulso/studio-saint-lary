@@ -167,6 +167,42 @@ var reduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   lancer();
 })();
 
+/* --- Bandeau de derniere minute --- */
+/* Le bandeau est bien ecrit dans la page, mais masque. Il n'apparait que
+   jusqu'a la date portee par data-jusqu-au (incluse), lue en heure locale,
+   et s'efface si une nuit de la semaine annoncee est deja prise. La
+   promotion s'eteint donc toute seule, sans remise en ligne du site. */
+(function () {
+  var bloc = document.getElementById('promo-noel');
+  if (!bloc) return;
+  function isoDuJour() {
+    var d = new Date(), m = d.getMonth() + 1, j = d.getDate();
+    return d.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (j < 10 ? '0' : '') + j;
+  }
+  var jusquAu = bloc.getAttribute('data-jusqu-au');
+  if (!jusquAu || isoDuJour() > jusquAu) return;
+  bloc.hidden = false;
+  bloc.classList.add('promo-vue');
+
+  /* Garde-fou : si la semaine se vend entre-temps, le bandeau disparait
+     sans qu'on ait a y toucher. Un echec de chargement le laisse en place,
+     la date restant la seule condition dont on soit sur. */
+  var debut = bloc.getAttribute('data-debut'), fin = bloc.getAttribute('data-fin');
+  if (!debut || !fin) return;
+  fetch('/reservations.json?t=' + Date.now())
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+    .then(jsonTolerant)
+    .then(function (donnees) {
+      /* Une reservation [arrivee, depart) recouvre la semaine [debut, fin)
+         des que arrivee < fin et debut < depart. */
+      var prise = (donnees.reservations || []).some(function (resa) {
+        return resa.arrivee && resa.depart && resa.arrivee < fin && debut < resa.depart;
+      });
+      if (prise) { bloc.classList.remove('promo-vue'); bloc.hidden = true; }
+    })
+    .catch(function () {});
+})();
+
 /* --- Menu du telephone --- */
 (function () {
   var nav = document.getElementById('nav');
