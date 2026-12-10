@@ -103,6 +103,29 @@ var reduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!jusquAu || isoDuJour() > jusquAu) return;
   bloc.hidden = false;
   bloc.classList.add('promo-vue');
+  montrer();
+
+  /* Le bandeau est pose avant la banniere photo, qui occupait un ecran
+     entier : on retranche a celle-ci la hauteur du bandeau pour que les
+     deux tiennent ensemble sur le premier ecran, titre compris. La
+     hauteur est mesuree plutot qu ecrite en dur, car elle change avec la
+     langue, la largeur et les retours a la ligne. */
+  function montrer() {
+    document.body.classList.add('avec-promo');
+    document.documentElement.style.setProperty('--promo-hauteur', bloc.offsetHeight + 'px');
+  }
+  function cacher() {
+    document.body.classList.remove('avec-promo');
+    document.documentElement.style.removeProperty('--promo-hauteur');
+    bloc.classList.remove('promo-vue');
+    bloc.hidden = true;
+  }
+  var remesure;
+  window.addEventListener('resize', function () {
+    if (!bloc.classList.contains('promo-vue')) return;
+    clearTimeout(remesure);
+    remesure = setTimeout(montrer, 150);
+  });
 
   /* Garde-fou : si la semaine se vend entre-temps, le bandeau disparait
      sans qu'on ait a y toucher. Un echec de chargement le laisse en place,
@@ -118,7 +141,7 @@ var reduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       var prise = (donnees.reservations || []).some(function (resa) {
         return resa.arrivee && resa.depart && resa.arrivee < fin && debut < resa.depart;
       });
-      if (prise) { bloc.classList.remove('promo-vue'); bloc.hidden = true; }
+      if (prise) cacher();
     })
     .catch(function () {});
 })();

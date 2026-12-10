@@ -32,7 +32,7 @@
 <link rel="icon" href="/favicon-96.png" sizes="96x96" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/style.css?v=af221d40">
+<link rel="stylesheet" href="/style.css?v=11f40ae6">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -158,6 +158,35 @@
   </div>
 </nav>
 
+<!-- Bandeau de derniere minute sur la semaine de Noel. Masque par defaut :
+     le script du gabarit ne le revele que jusqu'au 18 decembre 2026 inclus,
+     et l'efface si une nuit de la semaine est deja prise. Passe cette date
+     il disparait tout seul, sans remise en ligne du site. -->
+<aside class="promo" id="promo-noel" data-jusqu-au="2026-12-18" data-debut="2026-12-19" data-fin="2026-12-26" hidden>
+  <div class="enveloppe promo-corps">
+    <div class="promo-texte">
+
+      <p class="promo-etiquette" data-en>Last minute</p>
+
+      <p class="promo-titre" data-en>Christmas in the village, 19–26 December</p>
+
+      <p class="promo-detail" data-en>That week is still free, two hundred metres from the ski lifts. Booked directly, no commission: optional €50 cleaning, €26.60 tourist tax for two adults.</p>
+
+    </div>
+    <div class="promo-chiffre">
+      <p class="promo-prix">450 <span>€</span></p>
+
+      <p class="promo-avant" data-en><s>instead of €650</s> per week</p>
+
+    </div>
+    <div class="promo-action">
+
+      <a class="pastille pastille-claire" href="/en/tarifs-disponibilites/#disponibilites" data-en>See the calendar</a>
+
+    </div>
+  </div>
+</aside>
+
 <header class="banniere" id="haut">
   <div class="fonds">
     <img class="fond actif" style="object-position: 58% 50%" src="/images/opt/terrasse-transats-2000.webp"
@@ -223,35 +252,6 @@
     <i></i>
   </div>
 </header>
-
-<!-- Bandeau de derniere minute sur la semaine de Noel. Masque par defaut :
-     le script du gabarit ne le revele que jusqu'au 18 decembre 2026 inclus,
-     et l'efface si une nuit de la semaine est deja prise. Passe cette date
-     il disparait tout seul, sans remise en ligne du site. -->
-<aside class="promo" id="promo-noel" data-jusqu-au="2026-12-18" data-debut="2026-12-19" data-fin="2026-12-26" hidden>
-  <div class="enveloppe promo-corps">
-    <div class="promo-texte">
-
-      <p class="promo-etiquette" data-en>Last minute</p>
-
-      <p class="promo-titre" data-en>Christmas in the village, 19–26 December</p>
-
-      <p class="promo-detail" data-en>That week is still free, two hundred metres from the ski lifts. Booked directly, no commission: optional €50 cleaning, €26.60 tourist tax for two adults.</p>
-
-    </div>
-    <div class="promo-chiffre">
-      <p class="promo-prix">450 <span>€</span></p>
-
-      <p class="promo-avant" data-en><s>instead of €650</s> per week</p>
-
-    </div>
-    <div class="promo-action">
-
-      <a class="pastille pastille-claire" href="/en/tarifs-disponibilites/#disponibilites" data-en>See the calendar</a>
-
-    </div>
-  </div>
-</aside>
 
 <div class="ruban" aria-hidden="true">
 
@@ -395,6 +395,6 @@
   </div>
 </footer>
 
-<script src="/script.js?v=24e73725" defer></script>
+<script src="/script.js?v=05e2e351" defer></script>
 </body>
 </html>

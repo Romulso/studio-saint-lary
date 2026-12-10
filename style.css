@@ -280,7 +280,20 @@ body.lang-fr .ruban-piste[data-en], body.lang-en .ruban-piste[data-fr] { display
 /* Masque par defaut, dans la feuille comme dans le balisage : seul le
    script peut le reveler, et seulement jusqu'a la date qu'il porte. Un
    visiteur sans JavaScript ne verra donc jamais une promotion perimee. */
-.promo { display: none; background: var(--nuit-3); border-bottom: 1px solid var(--ligne-nuit); padding: 26px 0; }
+/* Le bandeau passe AVANT la banniere photo, pour etre lu sans defiler.
+   Deux consequences traitees ici : la barre de navigation flotte en haut
+   de l ecran des l arrivee, donc le bandeau lui reserve sa hauteur en
+   haut ; et la banniere, qui faisait un ecran entier, est raccourcie
+   d autant pour que son titre reste visible lui aussi. La hauteur reelle
+   du bandeau est mesuree par le script, car elle depend de la langue et
+   du retour a la ligne. */
+.promo { display: none; background: var(--nuit-3); border-bottom: 1px solid var(--ligne-nuit); padding: 92px 0 28px; scroll-snap-align: start; }
+body.avec-promo .banniere { min-height: calc(100svh - var(--promo-hauteur, 0px)); }
+/* html porte un scroll-snap-type : sans cela le navigateur s accrochait au
+   debut de la banniere photo et sautait par-dessus le bandeau des le
+   chargement. Le bandeau et la banniere ne forment plus qu un seul ecran,
+   dont le point d accroche est le bandeau. */
+body.avec-promo .banniere { scroll-snap-align: none; }
 .promo.promo-vue { display: block; }
 .promo-corps { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 34px; }
 .promo-texte { flex: 1 1 320px; }
@@ -294,7 +307,7 @@ body.lang-fr .ruban-piste[data-en], body.lang-en .ruban-piste[data-fr] { display
 .promo-avant s { color: var(--tenu); }
 .promo-action { flex: 0 0 auto; }
 @media (max-width: 700px) {
-  .promo { padding: 22px 0; }
+  .promo { padding: 76px 0 22px; }
   .promo-corps { gap: 15px; }
   .promo-chiffre { text-align: left; }
   .promo-action { width: 100%; }
