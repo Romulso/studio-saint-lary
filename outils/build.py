@@ -207,11 +207,20 @@ def metas(page, langue):
         lignes.append('<link rel="alternate" hreflang="x-default" href="%s">'
                       % registre.url(page["slug"], "fr"))
 
+    # Pendant l offre de derniere minute, la page d accueil se partage avec
+    # l offre plutot qu avec sa presentation habituelle.
+    og_titre = infos.get("og_titre", infos["titre"])
+    og_texte = infos["description"]
+    if page["slug"] == "":
+        promo = partage_promo(promo_accueil(), langue)
+        if promo:
+            og_titre, og_texte = promo
+
     lignes += [
         '<meta property="og:type" content="%s">' % ("article" if page["jsonld"] == "article" else "website"),
         '<meta property="og:site_name" content="Le Balcon d\'Aure">',
-        '<meta property="og:title" content="%s">' % att(infos.get("og_titre", infos["titre"])),
-        '<meta property="og:description" content="%s">' % att(infos["description"]),
+        '<meta property="og:title" content="%s">' % att(og_titre),
+        '<meta property="og:description" content="%s">' % att(og_texte),
         '<meta property="og:url" content="%s">' % url,
         '<meta property="og:image" content="%s">' % image,
         '<meta property="og:image:width" content="1200">',
@@ -225,6 +234,79 @@ def metas(page, langue):
         '<meta name="twitter:image" content="%s">' % image,
     ]
     return "\n".join(lignes)
+
+
+def promo_accueil():
+    """L offre de derniere minute annoncee par le bandeau de l accueil.
+
+    Rend None hors periode. Aucun chiffre n est reecrit ici : les dates
+    sont lues sur le bandeau lui-meme, le prix dans reservations.json. Une
+    baisse de tarif ne peut donc pas laisser une carte de partage qui
+    mente.
+
+    ATTENTION, la difference avec le bandeau est reelle : le bandeau
+    s eteint tout seul chez le visiteur, car c est le script qui decide de
+    l afficher. Ces balises-ci sont figees dans le HTML servi, et ne
+    disparaissent qu a la premiere regeneration du site faite apres la
+    date de fin. Hors periode la fonction rend None, donc un simple
+    build.py suffit a les retirer.
+    """
+    source = open(os.path.join(FRAGMENTS, "accueil.html"), encoding="utf-8").read()
+    bloc = re.search(r'<aside class="promo"[^>]*>', source)
+    if not bloc:
+        return None
+    attrs = dict(re.findall(r'data-([a-z-]+)="([^"]*)"', bloc.group(0)))
+    jusqu_au, debut, fin = (attrs.get("jusqu-au"), attrs.get("debut"), attrs.get("fin"))
+    if not (jusqu_au and debut and fin):
+        return None
+    if datetime.date.today().isoformat() > jusqu_au:
+        return None
+    tarifs = json.load(open(RESERVATIONS, encoding="utf-8"))["tarifs"]
+    prix = next((p["prix"] for p in tarifs["periodes"]
+                 if p["debut"] == debut and p["fin"] == fin), None)
+    if not prix:
+        return None
+    return {"debut": debut, "fin": fin, "prix": prix, "avant": attrs.get("prix-avant")}
+
+
+MOIS_EN = ["January", "February", "March", "April", "May", "June", "July",
+           "August", "September", "October", "November", "December"]
+MOIS_ES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio",
+           "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
+
+
+def partage_promo(promo, langue):
+    """Titre et description de partage pendant l offre, ou None.
+
+    Ne touche ni au <title> ni a la meta description : celles-la servent
+    au referencement, et les faire valser pour cinq jours se paierait bien
+    apres la promotion. Seules les balises lues par Facebook, WhatsApp,
+    Messenger et les SMS changent -- c est la seule diffusion qui agisse a
+    quelques jours."""
+    if not promo:
+        return None
+    d = datetime.date.fromisoformat(promo["debut"])
+    f = datetime.date.fromisoformat(promo["fin"])
+    prix, avant = promo["prix"], promo["avant"]
+    if langue == "en":
+        quand = "%d\u2013%d %s" % (d.day, f.day, MOIS_EN[f.month - 1])
+        titre = "Christmas in Saint-Lary \u2014 \u20ac%d the week, %s" % (prix, quand)
+        texte = ("Christmas week, %s, is still free: \u20ac%d%s. Studio 200 m from the ski "
+                 "lifts, booked directly with no commission."
+                 % (quand, prix, (" instead of \u20ac%s" % avant) if avant else ""))
+    elif langue == "es":
+        quand = "del %d al %d de %s" % (d.day, f.day, MOIS_ES[f.month - 1])
+        titre = "Navidad en Saint-Lary \u2014 %d \u20ac la semana, %s" % (prix, quand)
+        texte = ("La semana de Navidad, %s, sigue libre: %d \u20ac%s. Estudio a 200 m de los "
+                 "remontes, alquiler directo sin comisi\u00f3n."
+                 % (quand, prix, (" en vez de %s \u20ac" % avant) if avant else ""))
+    else:
+        quand = "du %d au %d %s" % (d.day, f.day, MOIS[f.month - 1])
+        titre = "No\u00ebl \u00e0 Saint-Lary \u2014 %d \u20ac la semaine, %s" % (prix, quand)
+        texte = ("La semaine de No\u00ebl, %s, est encore libre : %d \u20ac%s. Studio \u00e0 200 m des "
+                 "remont\u00e9es, en direct et sans commission."
+                 % (quand, prix, (" au lieu de %s \u20ac" % avant) if avant else ""))
+    return titre, texte
 
 
 def plus_grande_variante(nom):
