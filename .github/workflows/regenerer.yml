@@ -1,0 +1,67 @@
+# Reconstruit les pages du site, et ne publie que si l une d elles a change.
+#
+# Pourquoi cette tache existe. Certaines balises servies dependent de la
+# date du jour : aujourd hui les balises de partage de l accueil, qui
+# portent l offre de derniere minute de Noel et doivent s eteindre le
+# 19 decembre. Le bandeau visible, lui, s eteint tout seul chez le
+# visiteur, parce que c est le script de la page qui decide de l afficher.
+# Les balises de partage, non : elles sont figees dans le HTML servi et ne
+# disparaissent qu a la premiere reconstruction faite apres la date de
+# fin. Sans cette tache il faudrait y penser a la main, et un oubli
+# laisserait une promotion perimee dans l apercu des liens partages.
+#
+# Elle vaut pour toute offre a venir : rien a planifier, il suffit de
+# dater le bandeau.
+#
+# Pourquoi elle ne publie presque jamais. sitemap.xml porte la date du
+# jour a chaque construction : s il comptait, cette tache deposerait un
+# commit par jour pour rien, et annoncerait a Google des pages modifiees
+# qui ne l ont pas ete. Il est donc exclu du test, comme calendrier.ics
+# qui appartient a la tache d import. Tant qu aucune page ne bouge, le
+# passage ne laisse aucune trace.
+#
+# Pour forcer une reconstruction sans attendre :
+#   gh workflow run regenerer.yml
+name: Regenerer les pages
+
+# GitHub abandonne silencieusement une bonne part des taches planifiees
+# (voir la mesure notee dans import-reservations.yml). Deux demandes par
+# jour laissent donc passer au plus un jour de retard sur une offre qui
+# s eteint -- sans consequence sur le prix affiche, que le bandeau et le
+# calendrier tiennent a jour de leur cote.
+on:
+  schedule:
+    - cron: "23 5,13 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: regenerer-les-pages
+
+jobs:
+  regenerer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Reconstruire les pages
+        run: python3 outils/build.py
+
+      - name: Publier si une page a change
+        run: |
+          if git diff --quiet -- . ':!sitemap.xml' ':!calendrier.ics'; then
+            echo "Aucune page n a change, rien a publier."
+            exit 0
+          fi
+          echo "Pages modifiees :"
+          git diff --name-only
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Regenerer les pages dont le contenu depend de la date"
+          # La tache d import pousse toutes les heures : on se replace
+          # derriere elle plutot que d echouer sur un push refuse.
+          git pull --rebase
+          git push
