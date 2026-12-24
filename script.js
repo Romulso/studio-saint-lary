@@ -87,6 +87,83 @@ var reduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   lancer();
 })();
 
+/* --- Neige --- */
+/* Pose les flocons sur le bandeau sombre de la page : la banniere plein
+   ecran de l accueil, ou l en-tete des pages interieures. Rien ailleurs,
+   un flocon blanc etant invisible sur les sections claires.
+   Une seule animation CSS par flocon, aucune boucle ici : le script
+   mesure, cree, et n est plus jamais rappele -- sauf pour remesurer au
+   changement de taille, et pour mettre en pause quand l onglet passe
+   derriere.
+   La saison est la seule condition de date : de decembre a mars. Hors de
+   la, pas un flocon n est cree, et la page est exactement celle d avant. */
+(function () {
+  var MOIS_DE_NEIGE = [12, 1, 2, 3];
+  if (reduit) return;                       // le visiteur demande moins d animations
+  if (MOIS_DE_NEIGE.indexOf(new Date().getMonth() + 1) < 0) return;
+
+  var bandeau = document.querySelector('.banniere') || document.querySelector('.entete');
+  if (!bandeau) return;
+
+  var couche = document.createElement('div');
+  couche.className = 'neige';
+  couche.setAttribute('aria-hidden', 'true');
+
+  /* Trois plans, du plus lointain au plus proche : le petit flocon pale
+     tombe lentement, le gros plus vite et plus net. C est ce decalage qui
+     donne la profondeur, bien plus que le nombre. */
+  var PLANS = [
+    { taille: 2.5, opacite: .40, vitesse: [19, 27] },
+    { taille: 3.5, opacite: .60, vitesse: [13, 19] },
+    { taille: 5, opacite: .82, vitesse: [9, 14] }
+  ];
+
+  function hasard(min, max) { return min + Math.random() * (max - min); }
+
+  /* La densite suit la SURFACE, pas la largeur : un telephone est etroit
+     mais haut, et une densite calculee sur la seule largeur y laissait un
+     ciel presque vide. La racine de l aire donne une quantite juste aussi
+     bien sur la banniere plein ecran que sur un en-tete de page. */
+  var aire = bandeau.offsetWidth * bandeau.offsetHeight;
+  var nombre = Math.max(14, Math.min(70, Math.round(Math.sqrt(aire) / 20)));
+  var flocons = [];
+  for (var i = 0; i < nombre; i++) {
+    var plan = PLANS[i % PLANS.length];
+    var f = document.createElement('i');
+    f.className = 'flocon';
+    f.style.setProperty('--t', plan.taille + 'px');
+    f.style.setProperty('--o', plan.opacite);
+    f.style.setProperty('--g', hasard(-2, 100) + '%');
+    f.style.setProperty('--x', hasard(-34, 34).toFixed(1) + 'px');
+    f.style.setProperty('--d', hasard(plan.vitesse[0], plan.vitesse[1]).toFixed(1) + 's');
+    /* Retard negatif : la neige est deja en train de tomber a l arrivee,
+       au lieu de commencer par un ciel vide qui se remplit. */
+    f.style.setProperty('--r', (-hasard(0, plan.vitesse[1])).toFixed(1) + 's');
+    flocons.push(f);
+  }
+  couche.append.apply(couche, flocons);
+
+  /* La hauteur de chute est mesuree plutot qu ecrite en dur : elle vaut un
+     ecran entier sur l accueil et quelques centaines de pixels sur une
+     page interieure, ou elle depend du titre et de sa longueur. */
+  function mesurer() {
+    couche.style.setProperty('--chute', (bandeau.offsetHeight + 24) + 'px');
+  }
+  mesurer();
+  bandeau.appendChild(couche);
+
+  var remesure;
+  window.addEventListener('resize', function () {
+    clearTimeout(remesure);
+    remesure = setTimeout(mesurer, 200);
+  });
+
+  /* Un onglet en arriere-plan n a pas besoin qu il y neige. */
+  document.addEventListener('visibilitychange', function () {
+    couche.classList.toggle('neige-pause', document.hidden);
+  });
+})();
+
 /* --- Bandeau de derniere minute --- */
 /* Le bandeau est bien ecrit dans la page, mais masque. Il n'apparait que
    jusqu'a la date portee par data-jusqu-au (incluse), lue en heure locale,

@@ -266,6 +266,41 @@ button { font-family: inherit; }
 .molette i { display: block; width: 44px; height: 1px; background: var(--laiton); transform-origin: left; animation: glisse 2.4s infinite; }
 @keyframes glisse { 0% { transform: scaleX(0); opacity: 0; } 40% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
 
+/* ---------- Neige ---------- */
+/* Elle ne tombe que sur les bandeaux sombres — la banniere de l accueil et
+   l en-tete des pages interieures — parce qu un flocon blanc est invisible
+   sur les sections claires. Les deux ont deja overflow:hidden, rien ne
+   deborde.
+   Aucune boucle JavaScript : le script pose les flocons une fois, puis le
+   compositeur du navigateur fait tout le travail. La couche est inerte au
+   clic, et se met en pause des que l onglet passe en arriere-plan.
+   Les flocons ne sont crees que de decembre a mars, et jamais si le
+   visiteur demande moins d animations. */
+.neige { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+.flocon {
+  position: absolute; top: calc(var(--t) * -2); left: var(--g);
+  width: var(--t); height: var(--t);
+  background: #fff; border-radius: 50%;
+  opacity: 0;
+  animation: tomber var(--d) linear var(--r) infinite;
+}
+.neige-pause .flocon { animation-play-state: paused; }
+
+/* Le balancement vient des etapes intermediaires : le flocon derive d un
+   cote, revient, repart. Les distances sont exprimees en fraction de
+   --chute, la hauteur du bandeau, que le script mesure : un meme jeu de
+   keyframes sert donc a la banniere plein ecran comme a un en-tete de
+   trois cents pixels. */
+@keyframes tomber {
+  0%   { opacity: 0;        transform: translate3d(0, 0, 0); }
+  7%   { opacity: var(--o); }
+  25%  { transform: translate3d(var(--x), calc(var(--chute) * .25), 0); }
+  50%  { transform: translate3d(0, calc(var(--chute) * .5), 0); }
+  75%  { transform: translate3d(var(--x), calc(var(--chute) * .75), 0); }
+  93%  { opacity: var(--o); }
+  100% { opacity: 0;        transform: translate3d(0, var(--chute), 0); }
+}
+
 /* ---------- Ruban d'accroches ---------- */
 .ruban { background: var(--nuit-2); border-top: 1px solid var(--ligne-nuit); border-bottom: 1px solid var(--ligne-nuit); overflow: hidden; padding: 13px 0; }
 .ruban-piste { display: inline-flex; align-items: center; gap: 26px; white-space: nowrap; animation: defile 32s linear infinite; will-change: transform; }
