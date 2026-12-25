@@ -55,7 +55,7 @@
       {
         "debut": "2027-02-13",
         "fin": "2027-02-20",
-        "prix": 710,
+        "prix": 650,
         "libelle": "Vacances de février, Toulouse et Bordeaux",
         "samedi": true,
         "sans_remise": true
@@ -63,7 +63,7 @@
       {
         "debut": "2027-02-20",
         "fin": "2027-02-27",
-        "prix": 690,
+        "prix": 710,
         "libelle": "Vacances de février, zones A et B",
         "samedi": true,
         "sans_remise": true
