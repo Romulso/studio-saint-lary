@@ -143,6 +143,12 @@
       "note": "Reserved"
     },
     {
+      "arrivee": "2027-01-08",
+      "depart": "2027-01-10",
+      "statut": "reserve",
+      "note": "Office de tourisme"
+    },
+    {
       "arrivee": "2027-01-20",
       "depart": "2027-01-23",
       "statut": "reserve"
