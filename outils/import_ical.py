@@ -98,8 +98,15 @@ def main():
             if (debut, fin) in deja:
                 continue
             deja.add((debut, fin))
+            # On ne recopie PAS le libelle de l evenement. Airbnb ecrit un
+            # sobre « Reserved », mais Booking et la centrale de l office y
+            # mettent le nom du client : « Ingenie - Reservee - <prenom> ».
+            # reservations.json est publie sur un depot public et servi par
+            # lebalcondaure.fr — le nom d un vacancier n a rien a y faire.
+            # Le champ "source" dit deja d ou vient la ligne, et la
+            # plateforme garde le nom dans son propre back-office.
             importees.append({"arrivee": debut, "depart": fin, "statut": "reserve",
-                              "source": source, "note": libelle or source})
+                              "source": source})
             gardees += 1
         print("  %-18s %d reservation(s), %d blocage(s) ignore(s)" % (source, gardees, ignorees))
         resume.append("%s: %d" % (source, gardees))
