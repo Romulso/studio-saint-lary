@@ -139,8 +139,7 @@
       "arrivee": "2026-12-26",
       "depart": "2027-01-04",
       "statut": "reserve",
-      "source": "airbnb",
-      "note": "Reserved"
+      "source": "airbnb"
     },
     {
       "arrivee": "2027-01-08",
@@ -157,8 +156,7 @@
       "arrivee": "2027-01-30",
       "depart": "2027-02-06",
       "statut": "reserve",
-      "source": "airbnb",
-      "note": "Reserved"
+      "source": "airbnb"
     }
   ]
 }
